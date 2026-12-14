@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Aarav AI — your learning, creativity and entertainment workspace.">
+  <title>Aarav AI — Your AI Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    :root { --aqua:#59ddf2; --glow:rgba(48,180,255,.16); }
+    body { font-family:"DM Sans",system-ui,sans-serif; }
+    h1,h2,h3,.brand { font-family:"Space Grotesk","DM Sans",sans-serif; }
+    .main { background:radial-gradient(ellipse at 80% 0%,rgba(24,115,184,.10),transparent 38%); }
+    .topbar { position:sticky;top:0;z-index:3;background:rgba(5,11,20,.78);backdrop-filter:blur(16px); }
+    .topbar-copy { min-width:0; }
+    .topbar-copy small { display:block;margin-top:3px; }
+    .profile-chip { cursor:default; }
+    .hero-panel { max-width:850px;margin:0 auto;padding:26px 24px 20px;border:1px solid rgba(83,213,239,.16);border-radius:26px;background:linear-gradient(135deg,rgba(17,48,76,.78),rgba(7,18,31,.88));box-shadow:0 22px 70px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.04); }
+    .hero-orb { width:76px;height:76px; }
+    .welcome h1 { font-size:clamp(34px,6vw,58px); }
+    .welcome .muted { max-width:590px;margin:12px auto; }
+    .suggestion { color:#d9f3ff; }
+    .quick-stats { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:850px;margin:16px auto 0; }
+    .stat-tile { padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:rgba(10,27,44,.8); }
+    .stat-tile strong { display:block;font-size:15px;color:#eafaff; }
+    .stat-tile span { display:block;color:var(--muted);font-size:11px;margin-top:4px; }
+    .section-heading { padding:4px 0 2px; }
+    .section-heading h1 { font-size:clamp(32px,5vw,46px); }
+    .feature-card { position:relative;overflow:hidden; }
+    .feature-card:before { content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(89,221,242,.45),transparent); }
+    .feature-card h3 { color:#f1f8ff; }
+    .feature-card .feature-icon { width:48px;height:48px;display:grid;place-items:center;border:1px solid #28516d;border-radius:14px;background:#102a40; }
+    .primary-button,.new-chat,.send-button { transition:transform .18s ease,filter .18s ease; }
+    .primary-button:hover,.new-chat:hover,.send-button:hover { filter:brightness(1.12);transform:translateY(-1px); }
+    .outline-button,.suggestion,.nav-item,.track-button { transition:border-color .18s ease,background .18s ease; }
+    .chat-messages { padding:4px 0; }
+    .message.user-message { margin-left:12%;background:#12375a;border:1px solid #20517a; }
+    .message.assistant-message { margin-right:12%;background:#0d1c2b;border:1px solid #203a52; }
+    .message p { margin:7px 0 0; }
+    .composer { position:sticky;bottom:10px; }
+    .composer textarea { font-family:inherit; }
+    .composer textarea:focus { outline:none; }
+    .tiny-note { max-width:850px;margin:13px auto 0;text-align:center; }
+    .empty-hint { color:var(--muted);font-size:13px; }
+    .media-item { padding:10px;border:1px solid var(--line);border-radius:13px;background:#0a1928;overflow:hidden; }
+    .media-item p { font-size:12px;overflow-wrap:anywhere;margin:8px 2px 2px; }
+    .track-button { color:#eaf6ff; }
+    .track-button:focus-visible { outline:2px solid var(--aqua); }
+    .owner-card { max-width:560px; }
+    .sidebar-bottom { line-height:1.8; }
+    @media(max-width:760px) {
+      .hero-panel { padding:22px 14px 16px; }
+      .quick-stats { grid-template-columns:1fr;gap:8px; }
+      .stat-tile { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+      .stat-tile span { margin:0;text-align:right; }
+      .message.user-message { margin-left:4%; }
+      .message.assistant-message { margin-right:4%; }
+      .composer { bottom:6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span>Aarav AI</span>
+      </div>
+
+      <button class="new-chat" id="newChatBtn" type="button">＋ &nbsp;New chat</button>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" type="button" data-section="chat">✦ &nbsp;AI Chat</button>
+        <button class="nav-item" type="button" data-section="teacher">▤ &nbsp;Teacher Corner</button>
+        <button class="nav-item" type="button" data-section="voice">♫ &nbsp;Voice Studio</button>
+        <button class="nav-item" type="button" data-section="puzzles">◇ &nbsp;Puzzles &amp; Fun</button>
+        <button class="nav-item" type="button" data-section="media">▣ &nbsp;Media Manager</button>
+        <button class="nav-item" type="button" data-section="music">♫ &nbsp;Music Player</button>
+        <button class="nav-item" type="button" data-section="owner">⚙ &nbsp;Owner Panel</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span> Aarav AI workspace
+        <button id="logoutBtn" class="text-button" type="button">Log out ↗</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuBtn" type="button" aria-label="Toggle menu">☰</button>
+        <div class="topbar-copy">
+          <strong id="pageTitle">AI Chat</strong>
+          <small>Your ideas, one conversation away.</small>
+        </div>
+        <span class="profile-chip" id="profileBtn">● Workspace online</span>
+      </header>
+
+      <!-- AI CHAT -->
+      <section class="page active" id="section-chat">
+        <div class="welcome" id="welcome">
+          <div class="hero-panel">
+            <div class="hero-orb" aria-hidden="true"></div>
+            <p class="eyebrow">YOUR PERSONAL AI ASSISTANT</p>
+            <h1>Think bigger.<br><span>Create with Aarav AI.</span></h1>
+            <p class="muted">Ask questions, understand school topics, explore ideas, or get help with your next project.</p>
+            <div class="suggestions">
+              <button class="suggestion" type="button" data-prompt="Explain photosynthesis in simple Grade 7 words.">🌱 Explain a topic</button>
+              <button class="suggestion" type="button" data-prompt="Give me a fun brain teaser and wait for my answer.">🧩 Brain teaser</button>
+              <button class="suggestion" type="button" data-prompt="Help me plan a creative project step by step.">💡 Plan a project</button>
+            </div>
+          </div>
+          <div class="quick-stats">
+            <div class="stat-tile"><strong>AI Chat</strong><span>Ask • Explore • Create</span></div>
+            <div class="stat-tile"><strong>Teacher Corner</strong><span>Learn step by step</span></div>
+            <div class="stat-tile"><strong>Voice Studio</strong><span>Turn text into speech</span></div>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="1" placeholder="Message Aarav AI..." aria-label="Message Aarav AI"></textarea>
+          <div class="composer-bottom">
+            <span class="muted tiny">Aarav AI can make mistakes. Check important information.</span>
+            <button class="send-button" type="submit" aria-label="Send message">↑</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TEACHER -->
+      <section class="page" id="section-teacher">
+        <div class="section-heading">
+          <p class="eyebrow">LEARN SOMETHING NEW</p>
+          <h1>Teacher <span>Corner</span></h1>
+          <p class="muted">Choose a subject and ask Aarav AI to teach you with simple explanations and practice questions.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">📘</div><h3>Science</h3>
+            <p>Explore concepts, experiments and quick revision.</p>
+            <button class="outline-button lesson-btn" type="button" data-topic="Grade 7 CBSE Science">Start learning →</button>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🌍</div><h3>Social Studies</h3>
+            <p>Learn history, geography and civics step by step.</p>
+            <button class="outline-button lesson-btn" type="button" data-topic="Grade 7 CBSE Social Studies">Start learning →</button>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">➗</div><h3>Mathematics</h3>
+            <p>Understand methods and practise problems.</p>
+            <button class="outline-button lesson-btn" type="button" data-topic="Grade 7 CBSE Mathematics">Start learning →</button>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">✍️</div><h3>English</h3>
+            <p>Build vocabulary, grammar and writing skills.</p>
+            <button class="outline-button lesson-btn" type="button" data-topic="Grade 7 English">Start learning →</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- VOICE STUDIO -->
+      <section class="page" id="section-voice">
+        <div class="section-heading">
+          <p class="eyebrow">MAKE WORDS SPEAK</p>
+          <h1>Voice <span>Studio</span></h1>
+          <p class="muted">Turn your text into speech using voices available in your browser or device.</p>
+        </div>
+        <div class="feature-card voice-card">
+          <label for="voiceText">Text to speak</label>
+          <textarea id="voiceText" rows="5" placeholder="Type something for Aarav AI to say...">Hello! Welcome to Aarav AI Voice Studio.</textarea>
+
+          <div class="settings-grid">
+            <div>
+              <label for="voiceSelect">Available voice</label>
+              <select id="voiceSelect"><option value="">Default device voice</option></select>
+            </div>
+            <div>
+              <label for="voiceSpeed">Speed <output id="speedValue">1</output></label>
+              <input id="voiceSpeed" type="range" min="0.5" max="2" step="0.1" value="1">
+            </div>
+            <div>
+              <label for="voicePitch">Pitch <output id="pitchValue">1</output></label>
+              <input id="voicePitch" type="range" min="0" max="2" step="0.1" value="1">
+            </div>
+            <div>
+              <label for="voiceVolume">Volume <output id="volumeValue">1</output></label>
+              <input id="voiceVolume" type="range" min="0" max="1" step="0.1" value="1">
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="primary-button" id="speakBtn" type="button">▶ Preview voice</button>
+            <button class="outline-button" id="stopSpeakBtn" type="button">■ Stop</button>
+          </div>
+          <p class="muted tiny">Available voices depend on your device and browser. This is text-to-speech, not voice cloning.</p>
+        </div>
+      </section>
+
+      <!-- PUZZLES -->
+      <section class="page" id="section-puzzles">
+        <div class="section-heading">
+          <p class="eyebrow">TAKE A QUICK BREAK</p>
+          <h1>Puzzles <span>&amp; Fun</span></h1>
+          <p class="muted">Give your brain a little challenge.</p>
+        </div>
+        <div class="feature-card puzzle-card">
+          <div class="feature-icon">🧠</div>
+          <p class="eyebrow">RIDDLE TIME</p>
+          <h2 id="riddleQuestion">What has keys but can't open locks?</h2>
+          <div class="button-row">
+            <button class="outline-button" id="revealRiddle" type="button">Reveal answer</button>
+            <button class="primary-button" id="nextRiddle" type="button">Next riddle →</button>
+          </div>
+          <p id="riddleAnswer" class="answer hidden">A piano!</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">😄</div>
+          <h3>Joke corner</h3>
+          <p id="jokeText">Why did the computer go to the doctor? It had a virus!</p>
+          <button class="outline-button" id="newJoke" type="button">Another joke</button>
+        </div>
+      </section>
+
+      <!-- MEDIA MANAGER -->
+      <section class="page" id="section-media">
+        <div class="section-heading">
+          <p class="eyebrow">YOUR FILE SPACE</p>
+          <h1>Media <span>Manager</span></h1>
+          <p class="muted">Choose images or videos from your device and preview them here.</p>
+        </div>
+        <div class="feature-card">
+          <label for="mediaFiles">Choose images or videos</label>
+          <input id="mediaFiles" type="file" accept="image/*,video/*" multiple>
+          <p class="muted tiny">Files are previewed locally in this browser. They are not uploaded or saved to the server.</p>
+          <div id="mediaPreview" class="media-grid"></div>
+        </div>
+      </section>
+
+      <!-- MUSIC PLAYER -->
+      <section class="page" id="section-music">
+        <div class="section-heading">
+          <p class="eyebrow">YOUR SOUND SPACE</p>
+          <h1>Music <span>Player</span></h1>
+          <p class="muted">Choose audio files stored on your device and play them here.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">♫</div>
+          <label for="audioFiles">Choose audio files</label>
+          <input id="audioFiles" type="file" accept="audio/*" multiple>
+          <div id="trackList" class="track-list"></div>
+          <audio id="audioPlayer" controls class="audio-player"></audio>
+          <p class="muted tiny">Your selected audio stays on your device. Aarav AI does not download music.</p>
+        </div>
+      </section>
+
+      <!-- OWNER PANEL -->
+      <section class="page" id="section-owner">
+        <div class="section-heading">
+          <p class="eyebrow">PRIVATE CONTROLS</p>
+          <h1>Owner <span>Panel</span></h1>
+          <p class="muted">Owner password is required to unlock this private area.</p>
+        </div>
+        <div class="feature-card owner-card" id="ownerLoginCard">
+          <div class="feature-icon">🔐</div>
+          <h3>Owner authentication</h3>
+          <label for="ownerPassword">Owner password</label>
+          <input id="ownerPassword" type="password" placeholder="Enter owner password" autocomplete="current-password">
+          <button class="primary-button" id="ownerLoginBtn" type="button">Unlock Owner Panel</button>
+          <p id="ownerNotice" class="muted tiny" role="status" aria-live="polite"></p>
+        </div>
+        <div class="feature-card hidden" id="ownerUnlocked">
+          <div class="feature-icon">⚙️</div>
+          <h2>Welcome, Owner</h2>
+          <p class="muted">Owner access is active for this browser session.</p>
+          <button class="outline-button" id="ownerLogoutBtn" type="button">Lock panel</button>
+          <p class="muted tiny">Advanced owner tools, such as AI settings and knowledge management, can be added in a later development step.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
